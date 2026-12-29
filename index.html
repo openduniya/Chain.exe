@@ -1,0 +1,204 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Chain.exe — The Domino Effect</title><style>*{box-sizing:border-box}body{margin:0;background:#101113;color:#f7f7f4;font:15px Arial,sans-serif;min-height:100svh;display:flex;flex-direction:column;--lime:#c6ff00}header,nav,strong,button,a,#info{display:flex;align-items:center}header,footer{background:#121315;padding:0 5vw;border-bottom:1px solid #303134}header{height:78px;gap:24px}strong{margin-right:auto;font-size:26px;letter-spacing:-1.5px}strong svg{margin-right:8px}strong span,em,b,#status{color:var(--lime)}button,a{font:600 14px Arial;color:#d5d6d8;background:none;text-decoration:none;cursor:pointer;border:0;gap:9px;padding:10px;justify-content:center;border-radius:9px}button:hover,a:hover{background:#303233;color:white}b{font:13px monospace;background:#26292a;padding:3px 6px;border-radius:5px}.star{border:1px solid #44464b;padding:10px 16px}.lime{background:var(--lime);color:#101113;padding:12px 20px;font-weight:750}.lime:hover{background:#daff55;color:#000}button svg,a svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linejoin:round;stroke-linecap:round}
+main{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;text-align:center;background:radial-gradient(ellipse,#ffffff07,transparent 75%),linear-gradient(90deg,#ffffff08 1px,transparent 1px),linear-gradient(#ffffff08 1px,transparent 1px);background-size:auto,40px 40px,40px 40px;padding:30px 0 20px}small,#info,#credit{font:12px Consolas,monospace;letter-spacing:1px}small{letter-spacing:2px}small:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor;margin-right:10px}h1{font-size:clamp(34px,5.6vw,90px);letter-spacing:-.065em;margin:12px 0 6px;line-height:1.05}em{font-style:normal}p{color:#aaadb2;font-size:clamp(14px,1.4vw,20px);margin:10px 0}#stage{width:min(96%,1500px)}#world{width:100%;display:block;max-height:43vh}#start{font-size:18px;padding:18px 32px;gap:14px;box-shadow:0 4px #759700,0 0 30px #c6ff0014;margin:8px auto 17px;border-radius:12px}#credit{color:#a4a7ac;letter-spacing:0;height:20px}#credit a{display:inline;padding:0;font:inherit;color:#ddd}#credit img{vertical-align:middle;width:18px;border-radius:50%}
+footer{border-top:1px solid #333;padding-block:16px}#info{justify-content:space-between;color:#aaa}#title{color:white}input{appearance:none;width:100%;height:5px;border-radius:4px;background:linear-gradient(90deg,var(--lime) var(--p),#383a3d var(--p));margin:16px 0;cursor:pointer}input::-webkit-slider-thumb{appearance:none;width:13px;height:13px;background:var(--lime);border-radius:50%}nav{gap:10px}i{flex:1}#play{background:#f4f4ef;color:black;border-radius:50%}#speed{border:1px solid #393b3d;min-width:54px;font:14px monospace}dialog{background:#191b1e;color:white;border:1px solid #444;border-radius:16px;width:min(460px,94vw);padding:26px;line-height:1.6}dialog::backdrop{background:#000b}#close{float:right;font-size:24px}article button,article a{width:100%;justify-content:flex-start}article a{color:var(--lime)}
+@media(max-width:800px){header{height:64px;gap:4px;padding:0 3vw}strong{font-size:20px}strong svg{width:25px;margin-right:2px}#people,.star,b{display:none}header button{font-size:12px;padding:6px}#add{padding:10px}nav{gap:0}nav button{padding:9px}#stage{width:100%}#info{font-size:10px;letter-spacing:0}#world{height:32vh}main{padding:18px 0}}
+</style></head>
+<body>
+<header><strong><svg width="36" height="34" viewBox="0 0 36 34"><path fill="#c6ff00" d="M0 29 6 5h7L7 29zm10 0 6-24h7l-6 24zm10 0 6-24h7l-6 24z"/></svg>Chain<span>.exe</span></strong>
+<button id="gallery">Reactions <b id="count"></b></button><button id="people">Contributors <b id="authors"></b></button>
+<a class="star" href="https://github.com/openduniya/Chain.exe" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 .9-5 5 1.2 7-6.2-3.5-6.2 3.5 1.2-7-5-5 7-.9z"/></svg><span id="stars">GitHub</span></a><button class="lime" id="add">+ Contribute</button></header>
+<main>
+<section><small id="status">SYSTEM READY</small><h1>The Domino Effect<em>.</em></h1><p>One click. Infinite chaos. Built by everyone.</p></section>
+<div id="stage"><svg id="world" viewBox="0 0 1200 315" role="img" aria-label="A mechanical chain of dominoes, steel ball, catapult, rocket and portal">
+<defs>
+<linearGradient id="green" x2="0" y2="1"><stop stop-color="#e3ff64"/><stop offset="1" stop-color="#a4de00"/></linearGradient>
+<linearGradient id="steel" x2="1" y2=".2"><stop stop-color="#707880"/><stop offset=".26" stop-color="#fff"/><stop offset=".6" stop-color="#c9cfd2"/><stop offset="1" stop-color="#525860"/></linearGradient>
+<radialGradient id="chrome" cx=".33" cy=".23" r=".8"><stop stop-color="white"/><stop offset=".22" stop-color="#c3cbd0"/><stop offset=".49" stop-color="#7e8791"/><stop offset=".67" stop-color="#292d35"/><stop offset=".87" stop-color="#101319"/><stop offset="1" stop-color="#929ca2"/></radialGradient>
+<radialGradient id="glow"><stop stop-color="#c6ff00" stop-opacity=".28"/><stop offset="1" stop-color="#c6ff00" stop-opacity="0"/></radialGradient>
+<pattern id="stripe" width="14" height="12" patternUnits="userSpaceOnUse" patternTransform="skewX(-30)"><rect width="7" height="12" fill="#ff713c"/></pattern>
+<g id="bolt"><circle r="4" fill="#111317" stroke="#74797b"/><path d="m-2 2 4-4" stroke="#858989"/></g>
+<g id="orb"><circle r="32" fill="url(#chrome)" stroke="#bbc0c5"/><path d="M-24-12Q-19-24-6-26" stroke="white" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+</defs><g id="machine"></g></svg></div>
+<div id="action"><button class="lime" id="start"></button><div id="credit"></div></div>
+</main>
+<footer><div id="info"><span id="title"></span><time></time></div><input type="range" min="0" value="0" step=".01" aria-label="Seek">
+<nav><button id="reset" title="Restart"></button><button id="prev" title="Previous reaction"></button><button id="play" title="Play"></button><button id="next" title="Next reaction"></button><i></i><button id="speed" title="Playback speed">1×</button><button id="sound" title="Toggle sound"></button><button id="full" title="Fullscreen"></button></nav></footer>
+<dialog><button id="close" aria-label="Close">×</button><h2></h2><article></article></dialog>
+<script>const scenes=[{...{"name":"Falling Dominoes","duration":3,"author":"openduniya","id":"001-domino"},render:(function render(t, {clamp,repeat,beam,bolt}) {
+return beam(30,153,307,0)+`
+<path d="M52 175v70m95-70L52 240m240-65v70m-95-70 95 65" stroke="#42464a" stroke-width="12"/>
+<rect x="46" y="184" width="252" height="8" fill="#45494d"/>
+`+repeat(7,i=>{
+ const a=clamp(t*7.7-i)
+ const angle=(i===6?66:53)*a**1.6
+ return `<g transform="translate(${61+i*36} 153) rotate(${angle})">
+ <path d="M-20 0h-6v-95l6-5Z" fill="#668000"/>
+ <rect x="-20" y="-100" width="20" height="100" rx="3" fill="url(#green)" stroke="#e1ff6a"/>
+ <path d="M-19-50h18" stroke="#657c12" stroke-width="2"/>
+ ${repeat(2+i%3,j=>`<circle cx="-10" cy="${-89+j*10}" r="2.7" fill="#1a2309"/>`)}
+ <circle cx="-10" cy="-24" r="3" fill="#1a2309"/></g>`
+})
+}
+)},{...{"name":"Rolling Thunder","duration":3,"author":"openduniya","id":"002-ball"},render:(function render(t, {clamp,repeat,beam,bolt}) {
+const u=t*t
+return `<path d="M391 190v55m0-8 60-32" stroke="#41454a" stroke-width="10"/>
+`+beam(327,153,262,16)+`<use href="#orb" transform="translate(${333+266*u} ${121+73*u}) rotate(${490*u})"/>`
+}
+)},{...{"name":"Spring Catapult","duration":2,"author":"openduniya","id":"003-catapult"},render:(function render(t, {clamp,repeat,beam,bolt,active}) {
+const a=clamp(t*4),u=clamp((t-.25)/.75)
+return `<path d="m651 248 26-54 26 54" fill="#565a60" stroke="#898e94"/>
+<path d="M606 244l-10-6 20-6-20-6 20-6-20-6 20-6-10-6" fill="none" stroke="#a6adb0" stroke-width="4" transform="translate(0 244) scale(1 ${.42+1.7*a}) translate(0 -244)"/>
+<g transform="rotate(${12+a*23} 677 218)">
+<rect x="569" y="210" width="197" height="16" rx="5" fill="#ff6b35" stroke="#ffad74"/>
+<path d="M565 180q26 55 72 18" stroke="#ff7037" stroke-width="9" fill="none"/>
+<circle cx="677" cy="218" r="13" fill="#272a2d" stroke="#8a8d91" stroke-width="4"/>${bolt(677,218)}</g>
+${active?`<use href="#orb" transform="translate(${599+15*a+226*u} ${194-39*a+40*u-418*u*(1-u)}) rotate(${430*u})"/>`:''}`
+}
+)},{...{"name":"Rocket Launch","duration":4,"author":"openduniya","id":"004-rocket"},render:(function render(t, {clamp,repeat,beam,bolt,exit}) {
+const u=t*t
+return `<rect x="804" y="226" width="174" height="19" rx="4" fill="#484c53"/><rect x="812" y="230" width="157" height="10" fill="url(#stripe)"/>
+<rect x="816" y="${216+9*clamp(t*30)}" width="48" height="10" rx="4" fill="#ff6935"/>
+<g transform="translate(${916+188*u} ${145-28*u-48*Math.sin(Math.PI*u)}) scale(${1-clamp(exit*4)}) rotate(${90*Math.sin(u*1.57)})">
+${t>0?`<path d="M-14 60Q-19 86 0 ${104+12*Math.sin(130*t)}Q22 81 14 60" fill="#ff5e21"/><path d="M-8 60 0 93 8 60" fill="#ffe380"/>`:''}
+<path d="M-18 15Q-48 34-43 76L-16 56M18 15Q48 34 43 76L16 56" fill="#ff6b35" stroke="#ff9660"/>
+<path d="M-20 47h40l-4 19h-32Z" fill="#43474e"/>
+<path d="M-19 53Q-39-34 0-87Q39-34 19 53Z" fill="url(#steel)"/>
+<path d="M-20-44Q-15-68 0-87Q15-68 20-44Z" fill="#ff6b35"/>
+<circle cy="-10" r="18" fill="#23272d" stroke="#737980" stroke-width="3"/><circle cy="-10" r="12" fill="url(#chrome)"/>
+<path d="M-21 37h42" stroke="#ff6b35" stroke-width="9"/></g>`
+}
+)},{...{"name":"The Portal","duration":3,"author":"openduniya","id":"005-portal"},render:(function render(t, {clamp,repeat,beam,bolt}) {
+const r=clamp(t*4)
+return `<g transform="translate(1120 117)">
+<ellipse rx="105" ry="135" fill="url(#glow)"/>
+<ellipse rx="42" ry="97" fill="#12180d" fill-opacity="${.5+.5*r}" stroke="#688900" stroke-width="9"/>
+<ellipse rx="41" ry="96" stroke="#cdff25" stroke-width="4" fill="none"/>
+${repeat(8,i=>`<ellipse rx="${36-i*3}" ry="${88-i*8}" transform="rotate(${i*4+t*360})" stroke="#c6ff00" opacity="${.85-i*.09}" stroke-dasharray="44 10 12 6" fill="none"/>`)}
+${repeat(34,i=>`<circle transform="rotate(${i*137+t*270})" cx="${50+i%9*7}" r="${i%3+.5}" fill="#c6ff00" opacity="${.35+i%6*.1}"/>`)}
+</g>${t>.6?`<circle cx="${1120+80*(t-.6)/.4}" cy="${117+40*(t-.6)/.4}" r="8" fill="#c6ff00"/>`:''}`
+}
+)}];
+const $=s=>document.querySelector(s)
+const repo='https://github.com/openduniya/Chain.exe'
+const clamp=x=>Math.max(0,Math.min(1,x))
+const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+const bolt=(x,y)=>`<use href="#bolt" x="${x}" y="${y}"/>`
+const beam=(x,y,w,a)=>`<g transform="translate(${x} ${y}) rotate(${a})"><rect width="${w}" height="22" rx="4" fill="#35393f" stroke="#686d73"/><path d="M2 1H${w-2}" stroke="#94999d" stroke-width="3"/><rect x="28" y="7" width="54" height="10" fill="url(#stripe)"/>${bolt(12,12)+bolt(w-12,12)}</g>`
+const icons={
+play:'M6 4v16l14-8Z',pause:'M6 4h4v16H6zM14 4h4v16h-4z',
+prev:'M5 5v14M19 5v14L8 12Z',next:'M19 5v14M5 5v14l11-7Z',
+reset:'M3 4v6h6M3 10a9 9 0 1 1 2 8',
+sound:'M3 9h4l5-5v16l-5-5H3ZM16 8q4 4 0 8M19 5q7 7 0 14',
+mute:'M3 9h4l5-5v16l-5-5H3ZM16 9l6 6m0-6-6 6',
+full:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6'}
+const icon=k=>`<svg viewBox="0 0 24 24"><path fill="${['play','pause','prev','next'].includes(k)?'currentColor':'none'}" d="${icons[k]}"/></svg>`
+const preview=new URLSearchParams(location.search).get('reaction')
+scenes.forEach((s,j)=>s.order=j)
+const selected=scenes.find(s=>s.id===preview)
+if(selected)scenes.splice(0,scenes.length,selected)
+let total=0,pos=0,running=false,speed=1,ctx,enabled=false,last=0,current=-1
+const slider=$('input'),dialog=$('dialog'),authors=[...new Set(scenes.map(s=>s.author))]
+const pad=n=>String(n).padStart(2,'0')
+const clock=n=>pad(Math.floor(n/60))+':'+pad(Math.floor(n%60))
+const centers=[166,445,665,906,1120]
+scenes.forEach((s,i)=>{
+ s.start=total;total+=s.duration
+ s.x=centers[s.order]??1600+(s.order-5)*800
+})
+slider.max=total
+$('#count').textContent=scenes.length
+$('#authors').textContent=authors.length
+function draw(){
+ const i=scenes.findLastIndex(s=>pos>=s.start),s=scenes[i],t=(pos-s.start)/s.duration
+ const mobile=innerWidth<=800
+ const focus=s.x+((scenes[i+1]?.x??s.x)-s.x)*clamp((t-.5)*2)**2
+ const z=mobile?540:1200-260*Math.min(1,pos,Math.max(0,15-pos))
+ const x=s.order>=5?s.x-400:Math.max(0,Math.min(1200-z,focus-z/2))
+ $('#world').setAttribute('viewBox',s.order>=5?[x,-68,800,450].join(' '):[x,0,z,315].join(' '))
+ let art=beam(24,246,1152,0)
+ scenes.forEach((a,j)=>{
+   if((a.order>=5||s.order>=5)&&j!==i)return
+   if(a.order===1&&s.order>=2)return
+   const u=clamp((pos-a.start)/a.duration)
+   let shape=a.render(u,{clamp,repeat,beam,bolt,active:s.order>=a.order,exit:s.order===4?t:0})
+   if(a.order>=5)shape=`<g transform="translate(${x} -68)">${shape}</g>`
+   art+=shape
+   if(a.order<5)art+=`<text x="${a.x}" y="298" text-anchor="middle" fill="${j===i?'#c6ff00':'#999fa6'}" font-family="monospace" font-size="12" letter-spacing="1">${pad(j+1)} / ${a.id.split('-')[1].toUpperCase()}</text>`
+ })
+ $('#machine').innerHTML=art
+ slider.value=pos;slider.style.setProperty('--p',100*pos/total+'%')
+ $('time').textContent=clock(pos)+' / '+clock(total)
+ if(i!==current){
+  current=i
+  $('#title').textContent=pad(i+1)+' / '+pad(scenes.length)+'   ·   '+s.name
+  $('#credit').innerHTML='Built by <a target="_blank" href="https://github.com/'+s.author+'"><img alt="" onerror="this.hidden=true" src="https://github.com/'+s.author+'.png?size=40"> @'+s.author+'</a>'
+ }
+}
+function update(){
+ const done=pos>=total
+ $('#status').textContent=done?'CHAIN COMPLETE':running?'CHAIN RUNNING':pos?'PAUSED':'SYSTEM READY'
+ $('h1').textContent=done?'The chain ends here. For now.':'The Domino Effect'
+ if(!done)$('h1').insertAdjacentHTML('beforeend','<em>.</em>')
+ $('p').textContent=done?'Be the developer who continues it.':'One click. Infinite chaos. Built by everyone.'
+ $('#start').innerHTML=done?'+ Add Your Reaction':icon(running?'pause':'play')+(running?'Pause Chain':pos?'Resume Chain':'Start Chain')
+ $('#play').innerHTML=icon(running?'pause':'play')
+ $('#play').title=running?'Pause':done?'Replay':'Play'
+ draw()
+}
+function seek(n,go=running){
+ pos=Math.max(0,Math.min(n,total));running=go&&pos<total;last=performance.now();update()
+}
+function toggle(){seek(pos===total?0:pos,!running)}
+function clickSound(){
+ if(!enabled)return
+ const o=ctx.createOscillator(),g=ctx.createGain(),now=ctx.currentTime
+ o.frequency.value=200+current*110;o.frequency.exponentialRampToValueAtTime(55,now+.09)
+ g.gain.value=.12;g.gain.exponentialRampToValueAtTime(.001,now+.12)
+ o.connect(g).connect(ctx.destination);o.start();o.stop(now+.13)
+}
+function tick(now){
+ if(running){
+  const old=pos
+  pos=Math.min(total,pos+Math.max(0,now-last)*speed/1000)
+  if(pos===total)seek(total,false)
+  else draw()
+  if(old<=scenes[current].start||(current===0&&Math.floor(pos*2.5)!==Math.floor(old*2.5)))clickSound()
+ }
+ last=now;requestAnimationFrame(tick)
+}
+for(const id of ['prev','next','reset','full'])$('#'+id).innerHTML=icon(id)
+$('#play').onclick=toggle
+$('#start').onclick=()=>pos===total?$('#add').click():toggle()
+$('#reset').onclick=()=>seek(0)
+$('#prev').onclick=()=>seek(scenes[Math.max(0,current-1)].start)
+$('#next').onclick=()=>seek(scenes[current+1]?.start??total)
+slider.oninput=()=>seek(+slider.value)
+$('#speed').onclick=e=>{speed=speed===2?.5:speed*2;e.currentTarget.textContent=speed+'×'}
+$('#sound').innerHTML=icon('mute')
+$('#sound').onclick=()=>{
+ ctx??=new AudioContext();ctx.resume();enabled=!enabled
+ $('#sound').innerHTML=icon(enabled?'sound':'mute');clickSound()
+}
+$('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+function modal(title,content){
+ seek(pos,false);$('h2').textContent=title;$('article').innerHTML=content;dialog.showModal()
+}
+$('#close').onclick=()=>dialog.close()
+$('#add').onclick=()=>modal('Add your reaction','Fork Chain.exe and copy src/template into src/reactions/your-name-effect. Animate a 2–8 second handoff, test it locally and open a pull request.<a target="_blank" href="'+repo+'/blob/main/CONTRIBUTING.md">Contribution guide ↗</a><a target="_blank" href="'+repo+'">☆ Star on GitHub ↗</a>')
+$('#people').onclick=()=>modal('Contributors',authors.map(a=>'<a href="https://github.com/'+a+'">@'+a+'</a>').join(''))
+$('#gallery').onclick=()=>{
+ modal('Reactions','')
+ scenes.forEach((s,i)=>{
+  const b=document.createElement('button')
+  b.textContent=pad(i+1)+'   '+s.name+' · '+s.duration+'s'
+  b.onclick=()=>{dialog.close();seek(s.start,true)}
+  $('article').append(b)
+ })
+}
+onresize=draw
+document.addEventListener('keydown',e=>{
+ if(e.code==='Space'&&!dialog.open&&!e.target.closest('button,input,a')){e.preventDefault();toggle()}
+})
+if(location.protocol!=='file:')fetch('https://api.github.com/repos/openduniya/Chain.exe').then(r=>r.json()).then(r=>{if(Number.isInteger(r.stargazers_count))$('#stars').textContent=r.stargazers_count}).catch(()=>{})
+update();requestAnimationFrame(tick)
+</script></body></html>
